@@ -1,5 +1,6 @@
 """The 0.3.0 test suite, ported: locks the behavior v1.0.0 promised to preserve."""
 
+import json
 from pathlib import Path
 
 import pytest
@@ -9,10 +10,15 @@ import replus
 from replus import Replus, exceptions
 
 from .conftest import found
+from .test_models.tests import tests
 
 
 def test_version() -> None:
     assert replus.__version__ == "1.0.0"
+
+
+def test_python_and_json_test_models_match(models_dir: Path) -> None:
+    assert tests == json.loads((models_dir / "tests.json").read_text(encoding="utf-8"))
 
 
 def test_parser_regex(engine: Replus) -> None:
@@ -24,6 +30,7 @@ def test_parser_regex(engine: Replus) -> None:
         r"Here is some (?:spam) and some (?>eggs)",
         r"(?<!foo|bar) blah blah, (?!foo|bar) foo foo, (?<=foo|bar) bar bar, (?=foo|bar) yoyo",
         r"(?<=alpha|beta|gamma) (?<!alpha|beta|gamma) (?!alpha|beta|gamma) (?=alpha|beta|gamma)",
+        "Pattern with no groups",
     ]
     assert patterns == expected
 
