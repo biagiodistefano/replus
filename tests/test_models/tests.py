@@ -13,5 +13,6 @@ tests = {
         "Here is some {{?:spam}} and some {{?>eggs}}",
         "{{negbehind}} blah blah, {{negahead}} foo foo, {{posbehind}} bar bar, {{posahead}} yoyo",
         "{{?<=abg}} {{?<!abg}} {{?!abg}} {{?=abg}}",
+        "Pattern with no groups",
     ],
 }
